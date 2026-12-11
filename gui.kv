@@ -13,6 +13,7 @@
         name: "calculadora"
 <Sc_Calculadora>:
     txt_display: txt_display
+    txt_saida: txt_saida
     BoxLayout:        
         orientation: "vertical"
         BoxLayout:
@@ -105,6 +106,7 @@
             orientation: "vertical"
             size_hint_y: 0.2
             Label:
+                id: txt_saida
                 text: "Esperando Interação..."
             Button:
                 text: "Sair"

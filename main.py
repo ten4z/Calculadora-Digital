@@ -10,6 +10,7 @@ class Sc_Manager(ScreenManager):
     pass
 class Sc_Calculadora(Screen):
     txt_display = ObjectProperty(None)
+    txt_saida = ObjectProperty(None)
 class Calculadora(App):
     txt_display = ObjectProperty(None)
     num1 = None
@@ -111,25 +112,36 @@ class Calculadora(App):
                         if float(self.num1) >= 0:
                             display.text = str(float(self.num1)**0.5)
     def igualdade(self, num1, num2):
-        display = self.sm.get_screen('calculadora').txt_display        
+        display = self.sm.get_screen('calculadora').txt_display  
+        saida = self.sm.get_screen('calculadora').txt_saida      
         if self.se_ligada():
             if self.num1 != None:
                 if self.op != None:                    
                     if self.num2 != None:
                         if self.op == "+":
-                            display.text = str(float(self.num1) + float(self.num2))
+                            resultado = str(float(self.num1) + float(self.num2))
+                            display.text = resultado
+                            saida.text = resultado
                         elif self.op == "-":
-                            display.text = str(float(self.num1) - float(self.num2))
+                            resultado =  str(float(self.num1) - float(self.num2))
+                            display.text = resultado
+                            saida.text = resultado
                         elif self.op == "*":
-                            display.text = str(float(self.num1) * float(self.num2))
+                            resultado = str(float(self.num1) * float(self.num2))
+                            display.text = resultado
+                            saida.text = resultado
                         elif self.op == "÷":
                             try:
                                 if self.num2 != 0:
-                                    display.text = str(float(self.num1) / float(self.num2))
+                                    resultado = str(float(self.num1) / float(self.num2))
+                                    display.text = resultado
+                                    saida.text = resultado
                             except:
                                 print("Impossível dividir por zero.")
+                                saida.text = "Erro: Dividir por Zero"
                         elif self.op == "%":
                             display.text = 'porcentagem'
+                            saida.text = "Erro: Não implementado."
     def build(self):
         Window.size = (320, 480)
         App.title = "Calculadora Digital"
