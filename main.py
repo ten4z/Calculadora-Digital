@@ -5,12 +5,16 @@ from kivy.core.window import Window
 from kivy.uix.button import Button
 from kivy.properties import ObjectProperty
 from kivy.uix.screenmanager import ScreenManager, Screen
+
 kv = Builder.load_file("gui.kv")
+
 class Sc_Manager(ScreenManager):
     pass
+
 class Sc_Calculadora(Screen):
     txt_display = ObjectProperty(None)
     txt_saida = ObjectProperty(None)
+
 class Calculadora(App):
     txt_display = ObjectProperty(None)
     num1 = None
@@ -19,6 +23,8 @@ class Calculadora(App):
     ligada = False
     fun = None
     valor = 0
+    
+
     def tela_digitos(self, btn): 
         display = self.sm.get_screen('calculadora').txt_display       
         if self.se_ligada():
@@ -55,6 +61,7 @@ class Calculadora(App):
             self.igualdade(self.num1, self.num2)
     def operacoes(self, btn):
         display = self.sm.get_screen('calculadora').txt_display
+        saida = self.sm.get_screen('calculadora').txt_saida
         self.op = btn.text
         if self.se_ligada():
             if self.op == "+":
@@ -79,8 +86,15 @@ class Calculadora(App):
                 print('porcentagem')
             elif self.op == "√":
                 self.num1 = display.text
-                print('raiz quadrada')                
-                self.raiz_quadrada(self.num1)
+                print('raiz quadrada')   
+                try:
+                    if float(self.num1) >= 0:              
+                        self.raiz_quadrada(self.num1)
+                    else:
+                        print("Erro: Reinicie seu Cálculo.")
+                        saida.text = "Erro: Reinicie seu Cálculo."
+                except:
+                    saida.text = "Erro: Reinicie seu Cálculo."
     def mais_memoria(self):
         display = self.sm.get_screen('calculadora').txt_display
         if display.text != '':
@@ -104,13 +118,17 @@ class Calculadora(App):
         self.sm.get_screen('calculadora').txt_display.text = ''
     def raiz_quadrada(self, num1):
         display = self.sm.get_screen('calculadora').txt_display       
+        saida = self.sm.get_screen('calculadora').txt_saida      
         if self.se_ligada():
             if self.num1 != None:
                 if self.op != None:
                     if self.op == "√":
-                    
-                        if float(self.num1) >= 0:
-                            display.text = str(float(self.num1)**0.5)
+                        try:
+                                                       
+                            resultado = str(float(self.num1)**0.5)
+                            display.text = resultado                                
+                        except:
+                            saida.text = "Erro: Reinicie seu Cálculo."
     def igualdade(self, num1, num2):
         display = self.sm.get_screen('calculadora').txt_display  
         saida = self.sm.get_screen('calculadora').txt_saida      
@@ -119,23 +137,28 @@ class Calculadora(App):
                 if self.op != None:                    
                     if self.num2 != None:
                         if self.op == "+":
-                            resultado = str(float(self.num1) + float(self.num2))
-                            display.text = resultado
-                            saida.text = resultado
+                            try:
+                                resultado = str(float(self.num1) + float(self.num2))
+                                display.text = resultado                                
+                            except:
+                                saida.text = "Erro: Reinicie seu Cálculo."
                         elif self.op == "-":
-                            resultado =  str(float(self.num1) - float(self.num2))
-                            display.text = resultado
-                            saida.text = resultado
+                            try:
+                                resultado =  str(float(self.num1) - float(self.num2))
+                                display.text = resultado                                
+                            except:
+                                saida.text = "Erro: Reinicie seu Cálculo."
                         elif self.op == "*":
-                            resultado = str(float(self.num1) * float(self.num2))
-                            display.text = resultado
-                            saida.text = resultado
+                            try:
+                                resultado = str(float(self.num1) * float(self.num2))
+                                display.text = resultado                                
+                            except:
+                                saida.text = "Erro: Reinicie seu Cálculo."
                         elif self.op == "÷":
                             try:
                                 if self.num2 != 0:
                                     resultado = str(float(self.num1) / float(self.num2))
-                                    display.text = resultado
-                                    saida.text = resultado
+                                    display.text = resultado                                    
                             except:
                                 print("Impossível dividir por zero.")
                                 saida.text = "Erro: Dividir por Zero"
@@ -146,6 +169,8 @@ class Calculadora(App):
         Window.size = (320, 480)
         App.title = "Calculadora Digital"
         self.sm = Sc_Manager()
+        self.ligar()
         return self.sm
+
 if __name__ == "__main__":
     Calculadora().run()  
