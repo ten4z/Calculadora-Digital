@@ -11,6 +11,9 @@ kv = Builder.load_file("gui.kv")
 class Sc_Manager(ScreenManager):
     pass
 
+class Sc_Menu(Screen):
+    pass
+
 class Sc_Calculadora(Screen):
     txt_display = ObjectProperty(None)
     txt_saida = ObjectProperty(None)
