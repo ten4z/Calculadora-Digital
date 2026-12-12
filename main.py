@@ -5,13 +5,40 @@ from kivy.core.window import Window
 from kivy.uix.button import Button
 from kivy.properties import ObjectProperty
 from kivy.uix.screenmanager import ScreenManager, Screen
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.widget import Widget
+from kivy.uix.textinput import TextInput
 
 kv = Builder.load_file("gui.kv")
 
 class Sc_Manager(ScreenManager):
     pass
 
+class Graphic(BoxLayout):
+    pass
+
+class WidgetDrawer(Widget):
+    pass
+
+class BtnBackspace(Button):
+    pass
+
+class BtnSpace(Button):
+    pass
+
+class TxtFormula(TextInput):
+    pass
+
+class TxtEditor(TextInput):
+    pass
+
 class Sc_Menu(Screen):
+    pass
+
+class Sc_Calc_Cientifica(Screen):
+    pass
+
+class Sc_Calc_Grafica(Screen):
     pass
 
 class Sc_Calculadora(Screen):

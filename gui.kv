@@ -14,6 +14,13 @@
     Sc_Calculadora:
         id: calculadora
         name: "calculadora"
+    Sc_Calc_Cientifica:
+        id: calc_cientifica
+        name: "calc_cientifica"
+    Sc_Calc_Grafica:
+        id: calc_grafica
+        name: "calc_grafica"
+
 <Sc_Menu>:
     BoxLayout:        
         orientation: "vertical"
@@ -54,6 +61,8 @@
                 valign: "bottom"
             Button: 
                 text: "Calculadora Científica"
+                on_release: app.sm.current = "calc_cientifica"
+
         BoxLayout:
             orientation: "vertical"
             size_hint_y: 0.2
@@ -66,6 +75,7 @@
                 valign: "bottom"
             Button: 
                 text: "Calculadora Gráfica"
+                on_release: app.sm.current = "calc_grafica"
         BoxLayout:
             orientation: "vertical"
             size_hint_y: 0.2
@@ -80,8 +90,249 @@
                 text: "Sair"
                 on_release: app.stop()
             
-            
+<Sc_Calc_Cientifica>:
+    BoxLayout:
+        orientation: "vertical"
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.2
+            BoxLayout:
+                TextInput:
+                    text: "0"                     
+                    text_size: self.size                            
+                    halign: "right"
+                    valign: "center"              
+            GridLayout:
+                cols: 3
+                rows: 1
+                Button: 
+                    text: "DEL"
+                Button: 
+                    text: "AC"                           
+                Button: 
+                    text: "ON/OFF"
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.2          
+            GridLayout:
+                cols: 6
+                rows: 3
+                Button:
+                    text:"⯀/□"
+                Button:
+                    text:"√⯀" 
+                Button:
+                    text:"x²" 
+                Button:    
+                    text: "xⁿ"
+                Button:    
+                    text: "log"
+                Button:    
+                    text: "ln"
+                Button:    
+                    text: "(-)"
+                Button:    
+                    text: "x!"
+                Button:    
+                    text: "hyp"
+                Button:    
+                    text: "sin"
+                Button:    
+                    text: "cos"
+                Button:    
+                    text: "tan"
+                Button:    
+                    text: "%"
+                Button:    
+                    text: "i"
+                Button:    
+                    text: "," 
+                Button:    
+                    text: "("
+                Button:    
+                    text: ")"
+                Button:    
+                    text: "eⁿ"
+        BoxLayout:
+            orientation: "vertical"     
+            size_hint_y: 0.4      
+            GridLayout:
+                cols: 5
+                rows: 4
+                Button:
+                    text:"7"
+                Button:
+                    text:"8"
+                Button:
+                    text:"9"
+                Button:
+                    text:"DEL"
+                Button:
+                    text:"AC"
+                Button:
+                    text:"4"
+                Button:
+                    text:"5"
+                Button:
+                    text:"6"
+                Button:
+                    text:"X"
+                Button:
+                    text:"÷"
+                Button:
+                    text:"1"
+                Button:
+                    text:"2"
+                Button:
+                    text:"3"
+                Button:
+                    text:"+"
+                Button:
+                    text:"-"
+                Button:
+                    text:"0"
+                Button:
+                    text:"."
+                Button:
+                    text:"π"
+                Button:
+                    text:"ANS"
+                Button:
+                    text:"="
+        BoxLayout:
+            orientation: "vertical"   
+            size_hint_y: 0.2              
+            Button: 
+                text: "Menu Principal"
+                on_release: app.sm.current = "menu"
+            Button:
+                text: "Sair"
+                on_release: app.stop()
 
+<Sc_Calc_Grafica>:
+    BoxLayout:
+        orientation: "vertical"
+        Accordion:        
+            AccordionItem:
+                collapse: False
+                title: "Graphic"
+                BoxLayout:              
+                    orientation: "vertical"                                        
+                    Graphic:
+                        Scatter:
+                            size_hint_y: 0.9
+                            do_rotation: False                      
+                            WidgetDrawer:                               
+                                id: drawer                                              
+            AccordionItem:
+                size_hint_x: 0.5
+                title: "Keyboard"
+                BoxLayout:
+                    orientation: "vertical"
+                  
+
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: 0.2
+                        BoxLayout:
+                            orientation: "horizontal"                                
+                            TextInput:
+                                font_size:  18
+                                id: view_txt
+                                hint_text: "Read Text"
+                                disabled: True
+                        BoxLayout:
+                            orientation: "horizontal"                                
+                            Button:
+                                text: "Plot Graphic"
+                                
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: 0.2
+                        BoxLayout:
+                            orientation: "vertical"                                
+                            TxtEditor:
+                                font_size: 18
+                                text: ""
+                                hint_text: "Edit Text"
+                                
+                        BoxLayout:
+                            orientation: "horizontal"
+                            
+                            BtnBackspace:
+                                id: btn_backspace
+                                text: "<<"
+                                
+                        
+                            BtnBackspace:
+                                text: "Clear"
+                               
+                       
+                       
+                            BtnSpace:
+                                id: btn_space
+                                text: 'Space'
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: 0.4
+                        GridLayout:
+                            cols: 4
+                            rows: 5                                
+                            Button:
+                                text: "+"
+                            Button:
+                                text: "-"
+                            Button:
+                                text: "*"
+                            Button:
+                                text: "÷"
+                            Button:
+                                text: "^"
+                            Button:
+                                text: "."
+                            Button:
+                                text: "x"                        
+                            Button:
+                                text: "x("
+                            Button:
+                                text: "("
+                            Button:
+                                text: ")"
+                            Button:
+                                text: "abs"
+                            Button:
+                                text: "log"
+                            Button:
+                                text: "sin"
+                            Button:
+                                text: "cos"
+                            Button:
+                                text: "tan"
+                            Button:
+                                text: "sinh"
+                            Button:
+                                text: "cosh"
+                            Button:
+                                text: "tanh"
+                            Button:
+                                text: "e"
+                            Button:
+                                text: "π"
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: 0.2
+                        Label:
+                            id: txt_saida
+                            text: "Esperando Interação..."
+                        Button: 
+                            text: "Menu Principal"
+                            on_release: app.sm.current = "menu"
+                        Button:
+                            text: "Sair"
+                            on_release: app.stop()
+
+
+       
 <Sc_Calculadora>:
     txt_display: txt_display
     txt_saida: txt_saida
